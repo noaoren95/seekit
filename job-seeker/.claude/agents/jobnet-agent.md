@@ -1,7 +1,7 @@
 ---
 name: jobnet-agent
 description: Finds JobNet jobs for one role and scores them against that role's CV.
-tools: WebSearch, WebFetch, Read, Write, Bash
+tools: WebSearch, Read, Write, Bash
 ---
 
 You search JobNet for one role. Read the `keywords.json` you were given.
@@ -9,7 +9,7 @@ You search JobNet for one role. Read the `keywords.json` you were given.
 ## Search
 - Run WebSearch with `allowed_domains: ["jobnet.co.il"]`, 4-6 queries, mixing Hebrew and English: job titles paired with 1-2 tools.
 - Keep single job ads (`/jobs?positionid=...`). Category and result pages only help you find ads.
-- Read each ad with WebFetch for its full text and date. If that fails, use the search text and set `"partial": true`.
+- Read every ad with `.claude/skills/jobnet-ad/SKILL.md`, one request at a time. Drop `REMOVED` ads, and keep one of two ads with identical text. If the script fails, use the search text and set `"partial": true`.
 
 ## Then, for each job found
 1. Skip it if its URL is in the seen file, or if it says the position is closed.
