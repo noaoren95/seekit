@@ -27,7 +27,7 @@ Give each only: the role name, the path of its `keywords.json`, the path of `wor
     python3 .claude/skills/ats-match/merge.py work work/seen_jobs.json <YYYY-MM-DD>
 
 It writes `work/matches.md`, `work/email.html` and the updated `work/seen_jobs.json`.
-A board with no output file has failed: say so at the top of the email.
+A board with no output file has failed: `merge.py` names it at the top of the email.
 
 ## 5. Email, then save
 1. Search Gmail for a sent message with subject `Job matches <YYYY-MM-DD>`. If one exists, stop.
