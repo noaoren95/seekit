@@ -1,0 +1,5 @@
+work/
+roles/
+matches/
+seen_jobs.json
+__pycache__/
