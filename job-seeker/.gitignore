@@ -1,5 +1,15 @@
 work/
-roles/
 matches/
 seen_jobs.json
 __pycache__/
+
+# Real CVs and job descriptions never go to git: only these fictional examples do.
+roles/*
+!roles/role1/
+!roles/role2/
+roles/role1/*
+roles/role2/*
+!roles/role1/cv_example.md
+!roles/role1/jd_role1_examplecompany.md
+!roles/role2/cv_example.md
+!roles/role2/jd_role2_examplecompany.md

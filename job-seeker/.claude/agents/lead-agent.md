@@ -8,7 +8,8 @@ Data lives in the Google Drive folder `job-seeker` (roles/, matches/, seen_jobs.
 
 ## 1. Pull
 - For each `roles/<role>/` in Drive, list its files: `cv*`, `jd_<role>_<company>*`, `keywords.json`.
-- A role with no CV or no JD is skipped. Name it in the email.
+- Skip a role with no CV or no JD. Name it in the email if it has one of the two; skip an empty folder silently.
+- Use only the roles in Drive. `roles/` in the repo holds fictional examples.
 - Download the newest `seen_jobs.json` to `work/seen_jobs.json` (`{"seen": []}` if none).
 
 ## 2. Keywords (only when files changed)

@@ -18,6 +18,10 @@ In the Google Drive folder `job-seeker`, add to each `roles/<role>/`:
 
 `keywords.json` is created by the first run. Connect Gmail and Google Drive.
 
+Name each role folder after the role, such as `ai_automation`.
+
+**Keep real CVs out of git.** `roles/role1` and `roles/role2` here are fictional examples of the layout. `.gitignore` excludes every other file under `roles/`.
+
 ## Run
 
 On your computer, from this folder:
