@@ -8,7 +8,7 @@ SKILLS = Path(__file__).parent.parent / ".claude" / "skills"
 sys.path[:0] = [str(SKILLS / "extract-keywords"), str(SKILLS / "ats-match")]
 
 from changed import changed  # noqa: E402
-from merge import merge, render, score  # noqa: E402
+from merge import failed_boards, merge, render, score  # noqa: E402
 
 CV = {"years": 2, "tools": ["Python", "SQL"], "soft_skills": ["teamwork"]}
 
@@ -48,6 +48,27 @@ class Tests(unittest.TestCase):
         page = render({"role1": [bad]}, "d")[1]
         self.assertNotIn("<script>", page)
         self.assertNotIn("href", page)
+
+    def test_failed_board_is_named_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            role = Path(tmp) / "data_analyst"
+            role.mkdir()
+            (role / "keywords.json").write_text("{}")
+            (role / "jobnet.json").write_text("[]")
+            failed = failed_boards(Path(tmp))
+        self.assertEqual(failed, {"alljobs": ["data_analyst"]})
+        md, page = render({}, "2026-01-02", failed)
+        self.assertTrue(md.startswith("WARNING: AllJobs search failed today (Data analyst)"))
+        self.assertLess(page.index("AllJobs search failed"), page.index("No new matches"))
+
+    def test_render_sets_direction_of_job_text(self):
+        hebrew = {**job("https://a?x=1&y=2", title="מפתח/ת Python", company=None),
+                  "score": 90, "missing": ["n8n"]}
+        page = render({"role1": [hebrew]}, "2026-01-02")[1]
+        self.assertIn('<span dir="rtl" style="unicode-bidi:isolate;">מפתח/ת Python</span>', page)
+        self.assertIn('<span dir="ltr" style="unicode-bidi:isolate;">n8n</span>', page)
+        self.assertIn('href="https://a?x=1&amp;y=2"', page)
+        self.assertIn("company not stated", page)
 
 
 if __name__ == "__main__":
